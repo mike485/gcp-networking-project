@@ -8,7 +8,7 @@ variable "dev_network_name" {
   description = "Name of the development VPC network"
   default     = "dev-managenet"
 }
-variable "region" {
+variable "dev_region" {
   description = "GCP region for the development subnet"
   type        = string
   default     = "us-east1"
@@ -30,4 +30,34 @@ variable "subnet_description" {
   description = "Description of the development subnet"
   type        = string
   default     = "Description of the development subnet"
+}
+
+variable "prod_network_name" {
+  description = "Name of the production VPC network"
+  type        = string
+  default     = "prod-managenet"
+}
+
+variable "prod_region" {
+  description = "GCP region for the production subnet"
+  type        = string
+  default     = "us-central1"
+}
+
+variable "prod_subnet_name" {
+  description = "Name of the production primary subnet"
+  type        = string
+  default     = "prod-primary-subnet"
+}
+
+variable "prod_subnet_ip_cidr_range" {
+  description = "Primary IPv4 CIDR range of the production subnet"
+  type        = string
+  default     = "10.20.1.0/24"
+}
+
+variable "prod_subnet_description" {
+  description = "Description of the production subnet"
+  type        = string
+  default     = "Primary subnet for prod-managenet in us-central1"
 }
