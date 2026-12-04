@@ -1,20 +1,11 @@
-# gcp-networking-project
+Terraform configuration for Google Cloud networking and Compute Engine resources.
 
+## File layout
 
-gcp-network-prod-lab/
-  environments/
-      dev/
-         backend.tf       # Dev remote state path/prefix
-         providers.tf     # Required providers and google provider block
-         main.tf          # Dev VPC and subnet configuration
-         variables.tf     # Dev input variable declarations
-         outputs.tf       # Dev outputs
-         dev.tfvars       # Dev-specific values (CIDRs, names, region)
-      prod/
-        backend.tf.      # Prod remote state path/prefix
-        providers.tf.    # Required providers and google provider block
-        main.tf          # Prod VPC and subnet configuration
-        variables.tf.    # Prod input variable declarations
-        outputs.tf       # Prod outputs
-        prod.tfvars      # Prod-specific values (CIDRs, names, region)\
-  modules/               # Optional: shared custom modules
+- `backend.tf` configures the GCS state backend.
+- `providers.tf` declares the Google provider and project.
+- `main.tf` VPC and subnet configuration.
+- `prod.tfvars` Specific values (CIDRs, names, region).
+- `variables.tf` and `outputs.tf` declare the root module's inputs and outputs.
+
+All `.tf` files in this directory are loaded together as one Terraform root module. Splitting resources across files is for readability; it does not change module boundaries or resource addresses.
