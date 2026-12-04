@@ -18,12 +18,12 @@ module "dev_managenet_subnets" {
 
   subnets = [
     {
-      subnet_name           = "dev-primary-subnet"
-      subnet_ip             = "10.10.1.0/24"
-      subnet_region         = "us-east1"
-      description           = "Description of the development subnet"
+      subnet_name           = var.subnet_name
+      subnet_ip             = var.subnet_ip_cidr_range
+      subnet_region         = var.region
+      description           = var.subnet_description
       subnet_private_access = "true"
-       subnet_flow_logs     = "false"
+      subnet_flow_logs      = "false"
     }
   ]
 }
