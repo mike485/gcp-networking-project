@@ -1,7 +1,7 @@
 
 module "dev_managenet_vpc" {
   source = "git::https://github.com/terraform-google-modules/terraform-google-network.git//modules/vpc"
-  
+
   project_id                   = var.project_id
   network_name                 = var.dev_network_name
   auto_create_subnetworks      = false
@@ -24,13 +24,14 @@ module "dev_managenet_subnets" {
       description           = var.dev_subnet_description
       subnet_private_access = "true"
       subnet_flow_logs      = "false"
+      stack_type            = "IPV4_ONLY"
     }
   ]
 }
 
 module "prod_managenet_vpc" {
   source = "git::https://github.com/terraform-google-modules/terraform-google-network.git//modules/vpc"
-  
+
   project_id                   = var.project_id
   network_name                 = var.prod_network_name
   auto_create_subnetworks      = false
@@ -53,6 +54,7 @@ module "prod_managenet_subnets" {
       description           = var.prod_subnet_description
       subnet_private_access = "true"
       subnet_flow_logs      = "false"
+      stack_type            = "IPV4_ONLY"
     }
   ]
 }
@@ -81,6 +83,7 @@ module "on_prem_subnets" {
       description           = var.on_prem_subnet_1_description
       subnet_private_access = "true"
       subnet_flow_logs      = "false"
+      stack_type            = "IPV4_ONLY"
     }
   ]
 }

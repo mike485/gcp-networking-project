@@ -1,0 +1,66 @@
+
+
+module "dev_managenet_firewall" {
+  source = "git::https://github.com/terraform-google-modules/terraform-google-network.git//modules/firewall-rules"
+
+  project_id   = var.project_id
+  network_name = module.dev_managenet_vpc.network_name
+  depends_on   = [module.dev_managenet_vpc]
+
+  ingress_rules = [
+    {
+      name                    = "dev-managenet-allow-iap-ssh"
+      description             = "Allow SSH from Google Cloud IAP"
+      priority                = 1000
+      ranges                  = ["35.235.240.0/20"]
+      source_tags             = null
+      source_service_accounts = null
+      target_tags             = null
+      target_service_accounts = null
+      allow = [
+        {
+          protocol = "tcp"
+          ports    = ["22"]
+        }
+      ]
+      deny       = []
+      log_config = null
+    },
+    {
+      name                    = "dev-managenet-allow-icmp"
+      description             = "Allow ICMP ingress traffic to dev-managenet"
+      priority                = 1000
+      ranges                  = ["0.0.0.0/0"]
+      source_tags             = null
+      source_service_accounts = null
+      target_tags             = null
+      target_service_accounts = null
+      allow = [
+        {
+          protocol = "icmp"
+          ports    = []
+        }
+      ]
+      deny       = []
+      log_config = null
+    },
+    {
+      name                    = "allow-http-traffic"
+      description             = "Allow HTTP and HTTPS traffic to instances tagged http-server"
+      priority                = 1000
+      ranges                  = ["0.0.0.0/0"]
+      source_tags             = null
+      source_service_accounts = null
+      target_tags             = ["http-server"]
+      target_service_accounts = null
+      allow = [
+        {
+          protocol = "tcp"
+          ports    = ["80", "443"]
+        }
+      ]
+      deny       = []
+      log_config = null
+    }
+  ]
+}
