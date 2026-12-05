@@ -14,19 +14,19 @@ variable "dev_region" {
   default     = "us-east1"
 }
 
-variable "subnet_name" {
+variable "dev_subnet_name" {
   description = "Name of the development subnet"
   type        = string
   default     = "dev-primary-subnet"
 }
 
-variable "subnet_ip_cidr_range" {
+variable "dev_subnet_ip_cidr_range" {
   description = "Primary IPv4 CIDR range of the development subnet"
   type        = string
   default     = "10.10.1.0/24"
 }
 
-variable "subnet_description" {
+variable "dev_subnet_description" {
   description = "Description of the development subnet"
   type        = string
   default     = "Description of the development subnet"
@@ -60,4 +60,33 @@ variable "prod_subnet_description" {
   description = "Description of the production subnet"
   type        = string
   default     = "Primary subnet for prod-managenet in us-central1"
+}
+variable "on_prem_network_name" {
+  description = "Name of the simulated on-premises VPC network"
+  type        = string
+  default     = "on-prem-vpc"
+}
+
+variable "on_prem_subnet_1_region" {
+  description = "GCP region for the on-premises subnet"
+  type        = string
+  default     = "us-central1"
+}
+
+variable "on_prem_subnet_1_name" {
+  description = "Name of the on-premises primary subnet"
+  type        = string
+  default     = "on-prem-primary-subnet"
+}
+
+variable "on_prem_subnet_1_ip_cidr_range" {
+  description = "Primary IPv4 CIDR range of the on-premises subnet"
+  type        = string
+  default     = "192.168.10.0/24"
+}
+
+variable "on_prem_subnet_1_description" {
+  description = "Description of the on-premises primary subnet"
+  type        = string
+  default     = "Primary subnet for simulated on-premises network"
 }

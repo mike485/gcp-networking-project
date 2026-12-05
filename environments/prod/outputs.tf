@@ -5,12 +5,12 @@ output "dev_vpc_name" {
 
 output "dev_subnet_name" {
   description = "Configured primary subnet name"
-  value       = var.subnet_name
+  value       = var.dev_subnet_name
 }
 
 output "dev_subnet_ip_cidr_range" {
   description = "Configured primary subnet IPv4 CIDR range"
-  value       = var.subnet_ip_cidr_range
+  value       = var.dev_subnet_ip_cidr_range
 }
 
 output "dev_subnets_output" {
@@ -42,6 +42,31 @@ output "prod_subnets_output" {
   description = "Clean map of production subnet CIDRs, self-links, and regions"
   value = {
     for k, v in module.prod_managenet_subnets.subnets : k => {
+      ip_cidr_range = v.ip_cidr_range
+      self_link     = v.self_link
+      region        = v.region
+    }
+  }
+}
+output "on_prem_vpc_name" {
+  description = "Name of the simulated on-premises VPC network"
+  value       = module.on_prem_vpc.network_name
+}
+
+output "on_prem_subnet_1_name" {
+  description = "Configured primary subnet name for on_prem_vpc"
+  value       = var.on_prem_subnet_1_name
+}
+
+output "on_prem_subnet_1_ip_cidr_range" {
+  description = "Configured primary subnet IPv4 CIDR range for on_prem_vpc"
+  value       = var.on_prem_subnet_1_ip_cidr_range
+}
+
+output "on_prem_subnets_output" {
+  description = "Clean map of on-premises subnet CIDRs, self-links, and regions"
+  value = {
+    for k, v in module.on_prem_subnets.subnets : k => {
       ip_cidr_range = v.ip_cidr_range
       self_link     = v.self_link
       region        = v.region

@@ -18,10 +18,10 @@ module "dev_managenet_subnets" {
 
   subnets = [
     {
-      subnet_name           = var.subnet_name
-      subnet_ip             = var.subnet_ip_cidr_range
+      subnet_name           = var.dev_subnet_name
+      subnet_ip             = var.dev_subnet_ip_cidr_range
       subnet_region         = var.dev_region
-      description           = var.subnet_description
+      description           = var.dev_subnet_description
       subnet_private_access = "true"
       subnet_flow_logs      = "false"
     }
@@ -51,6 +51,34 @@ module "prod_managenet_subnets" {
       subnet_ip             = var.prod_subnet_ip_cidr_range
       subnet_region         = var.prod_region
       description           = var.prod_subnet_description
+      subnet_private_access = "true"
+      subnet_flow_logs      = "false"
+    }
+  ]
+}
+module "on_prem_vpc" {
+  source = "git::https://github.com/terraform-google-modules/terraform-google-network.git//modules/vpc"
+
+  project_id                   = var.project_id
+  network_name                 = var.on_prem_network_name
+  auto_create_subnetworks      = false
+  routing_mode                 = "REGIONAL"
+  bgp_best_path_selection_mode = "LEGACY"
+}
+
+module "on_prem_subnets" {
+  source = "git::https://github.com/terraform-google-modules/terraform-google-network.git//modules/subnets"
+
+  project_id   = var.project_id
+  network_name = module.on_prem_vpc.network_name
+  depends_on   = [module.on_prem_vpc]
+
+  subnets = [
+    {
+      subnet_name           = var.on_prem_subnet_1_name
+      subnet_ip             = var.on_prem_subnet_1_ip_cidr_range
+      subnet_region         = var.on_prem_subnet_1_region
+      description           = var.on_prem_subnet_1_description
       subnet_private_access = "true"
       subnet_flow_logs      = "false"
     }
