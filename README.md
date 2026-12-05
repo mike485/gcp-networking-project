@@ -1,25 +1,20 @@
-# GCP Dual-VPC Networking Lab (`dev-managenet` & `prod-managenet`)
+# GCP Network Module Sandbox (`terraform-google-network`)
 
-Terraform configuration for provisioning dual Google Cloud Platform (GCP) Virtual Private Cloud (VPC) networks (`dev-managenet` in `us-east1` and `prod-managenet` in `us-central1`) and their primary subnetworks using upstream Cloud Foundation Toolkit (CFT) submodules from [`terraform-google-modules/terraform-google-network`](https://github.com/terraform-google-modules/terraform-google-network).
+Lab repository for testing and experimenting with submodules from [`terraform-google-modules/terraform-google-network`](https://github.com/terraform-google-modules/terraform-google-network) (`//modules/vpc`, `//modules/subnets`, and `//modules/firewall-rules`) in Google Cloud project `gcp-networking-489914`.
 
-**Repository:** `https://github.com/mike485/gcp-networking-project.git`
+## Purpose
 
-## Architecture Overview
+This repository exists solely as a sandbox to test module inputs, outputs, variable wiring, and firewall rule behavior across sample networks (`dev-managenet`, `prod-managenet`, and `on-prem-vpc`).
 
-* **Target Project:** `gcp-networking-489914`
-* **Development VPC (`dev-managenet`):** `auto_create_subnetworks = false`, `routing_mode = "REGIONAL"`, `bgp_best_path_selection_mode = "LEGACY"`
-  * **Primary Subnet:** `dev-primary-subnet` (`10.10.1.0/24` in `us-east1`), Private Google Access enabled (`"true"`), VPC Flow Logs disabled (`"false"`)
-* **Production VPC (`prod-managenet`):** `auto_create_subnetworks = false`, `routing_mode = "REGIONAL"`, `bgp_best_path_selection_mode = "LEGACY"`
-  * **Primary Subnet:** `prod-primary-subnet` (`10.20.1.0/24` in `us-central1`), Private Google Access enabled (`"true"`), VPC Flow Logs disabled (`"false"`)
-* **Module Pattern:** Uses `git::https://github.com/terraform-google-modules/terraform-google-network.git//modules/vpc` and `//modules/subnets` with explicit `depends_on` ordering from VPC to subnets.
-
-## Project Structure
+## Repository Layout
 
 ```text
 gcp-networking-project/
-├── providers.tf         # Terraform block, Google provider version constraint (>= 8.6.0, < 9.0.0), and project config
-├── main.tf              # dev_managenet and prod_managenet VPC and subnet module blocks
-├── variables.tf         # Input variable declarations and defaults for dev and prod
-├── terraform.tfvars     # Environment variable values for dev and prod
-├── outputs.tf           # Exported VPC names, subnet names, CIDRs, and clean subnet metadata maps
+├── providers.tf         # Provider version constraints and GCP project configuration
+├── main.tf              # VPC and subnet submodule test definitions
+├── firewall.tf          # Firewall submodule test definitions
+├── variables.tf         # Input variable declarations for test networks, subnets, and rules
+├── terraform.tfvars     # Test variable values
+├── outputs.tf           # Module output projections
+└── README.md            # Sandbox overview and layout
 └── README.md            # Project documentation
