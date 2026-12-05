@@ -90,3 +90,32 @@ variable "on_prem_subnet_1_description" {
   type        = string
   default     = "Primary subnet for simulated on-premises network"
 }
+variable "iap_ssh_source_ranges" {
+  description = "Source CIDR ranges allowed to SSH via Identity-Aware Proxy"
+  type        = list(string)
+  default     = ["35.235.240.0/20"]
+}
+
+variable "icmp_source_ranges" {
+  description = "Source CIDR ranges allowed to send ICMP traffic"
+  type        = list(string)
+  default     = ["0.0.0.0/0"]
+}
+
+variable "http_source_ranges" {
+  description = "Source CIDR ranges allowed to reach HTTP/HTTPS instances"
+  type        = list(string)
+  default     = ["0.0.0.0/0"]
+}
+
+variable "http_target_tags" {
+  description = "Network tags targeted by the HTTP/HTTPS firewall rule"
+  type        = list(string)
+  default     = ["http-server"]
+}
+
+variable "http_ports" {
+  description = "TCP ports allowed for web traffic"
+  type        = list(string)
+  default     = ["80", "443"]
+}
