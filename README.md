@@ -10,11 +10,19 @@ This repository exists solely as a sandbox to test module inputs, outputs, varia
 
 ```text
 gcp-networking-project/
-├── providers.tf         # Provider version constraints and GCP project configuration
-├── main.tf              # VPC and subnet submodule test definitions
-├── firewall.tf          # Firewall submodule test definitions
-├── variables.tf         # Input variable declarations for test networks, subnets, and rules
-├── terraform.tfvars     # Test variable values
-├── outputs.tf           # Module output projections
-└── README.md            # Sandbox overview and layout
-└── README.md            # Project documentation
+├── environments/
+│   ├── dev/
+│   │   ├── providers.tf
+│   │   ├── main.tf
+│   │   ├── firewall.tf
+│   │   ├── variables.tf
+│   │   ├── terraform.tfvars
+│   │   └── outputs.tf
+│   └── prod/
+│       ├── providers.tf
+│       ├── main.tf
+│       ├── firewall.tf
+│       ├── variables.tf
+│       ├── terraform.tfvars
+│       └── outputs.tf
+└── README.md
