@@ -1,6 +1,6 @@
 # GCP Network Module Sandbox (`terraform-google-network`)
 
-Lab repository for testing and experimenting with submodules from [`terraform-google-modules/terraform-google-network`](https://github.com/terraform-google-modules/terraform-google-network) (`//modules/vpc`, `//modules/subnets`, and `//modules/firewall-rules`) in Google Cloud project `gcp-networking-489914`.
+Repository for testing and experimenting with submodules from [`terraform-google-modules/terraform-google-network`](https://github.com/terraform-google-modules/terraform-google-network) (`//modules/vpc`, `//modules/subnets`, and `//modules/firewall-rules`) in Google Cloud project `gcp-networking-489914`.
 
 ## Purpose
 
@@ -11,14 +11,16 @@ This repository exists solely as a sandbox to test module inputs, outputs, varia
 ```text
 gcp-networking-project/
 ├── environments/
-│   ├── dev/
-│   │   ├── providers.tf
-│   │   ├── main.tf
-│   │   ├── firewall.tf
-│   │   ├── variables.tf
-│   │   ├── terraform.tfvars
-│   │   └── outputs.tf
-│   └── prod/
+│   ├── prod/
+│   │   ├── backend.tf        #Remote state path/prefix
+│   │   ├── providers.tf      # Required providers and google provider block
+│   │   ├── main.tf           # VPC and subnet configuration
+│   │   ├── firewall.tf       # Input variable declarations
+│   │   ├── variables.tf      # Firewall configuration
+│   │   ├── terraform.tfvars  # Specific values (CIDRs, names, region)
+│   │   └── outputs.tf        # Outputs
+│   └── dev/
+│       ├── backend.tf 
 │       ├── providers.tf
 │       ├── main.tf
 │       ├── firewall.tf
