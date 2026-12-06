@@ -23,6 +23,7 @@ output "dev_subnets_output" {
     }
   }
 }
+
 output "prod_vpc_name" {
   description = "Name of the production VPC network"
   value       = module.prod_managenet_vpc.network_name
@@ -48,6 +49,8 @@ output "prod_subnets_output" {
     }
   }
 }
+
+
 output "on_prem_vpc_name" {
   description = "Name of the simulated on-premises VPC network"
   value       = module.on_prem_vpc.network_name
@@ -70,6 +73,33 @@ output "on_prem_subnets_output" {
       ip_cidr_range = v.ip_cidr_range
       self_link     = v.self_link
       region        = v.region
+    }
+  }
+}
+output "dev_firewall_rules" {
+  description = "Clean map of ingress/egress firewall rules created for dev-managenet"
+  value = {
+    for k, v in module.dev_managenet_firewall.firewall_rules_ingress_egress : k => {
+      name      = v.name
+      id        = v.id
+      network   = v.network
+      direction = v.direction
+      priority  = v.priority
+      self_link = v.self_link
+    }
+  }
+}
+
+output "prod_firewall_rules" {
+  description = "Clean map of ingress/egress firewall rules created for prod-managenet"
+  value = {
+    for k, v in module.prod_managenet_firewall.firewall_rules_ingress_egress : k => {
+      name      = v.name
+      id        = v.id
+      network   = v.network
+      direction = v.direction
+      priority  = v.priority
+      self_link = v.self_link
     }
   }
 }

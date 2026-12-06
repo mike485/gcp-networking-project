@@ -119,3 +119,32 @@ variable "http_ports" {
   type        = list(string)
   default     = ["80", "443"]
 }
+variable "prod_iap_ssh_source_ranges" {
+  description = "Source CIDR ranges allowed to SSH into prod-managenet via IAP"
+  type        = list(string)
+  default     = ["35.235.240.0/20"]
+}
+
+variable "prod_icmp_source_ranges" {
+  description = "Source CIDR ranges allowed to send ICMP traffic to prod-managenet"
+  type        = list(string)
+  default     = ["0.0.0.0/0"]
+}
+
+variable "prod_http_source_ranges" {
+  description = "Source CIDR ranges allowed to reach HTTP/HTTPS instances in prod-managenet"
+  type        = list(string)
+  default     = ["0.0.0.0/0"]
+}
+
+variable "prod_http_target_tags" {
+  description = "Network tags targeted by the HTTP/HTTPS firewall rule in prod-managenet"
+  type        = list(string)
+  default     = ["http-server"]
+}
+
+variable "prod_http_ports" {
+  description = "TCP ports allowed for web traffic in prod-managenet"
+  type        = list(string)
+  default     = ["80", "443"]
+}

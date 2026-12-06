@@ -64,3 +64,67 @@ module "dev_managenet_firewall" {
     }
   ]
 }
+module "prod_managenet_firewall" {
+  source = "git::https://github.com/terraform-google-modules/terraform-google-network.git//modules/firewall-rules"
+
+  project_id   = var.project_id
+  network_name = module.prod_managenet_vpc.network_name
+  depends_on   = [module.prod_managenet_vpc]
+
+  ingress_rules = [
+    {
+      name                    = "prod-managenet-allow-iap-ssh"
+      description             = "Allow SSH from Google Cloud IAP"
+      priority                = 1000
+      ranges                  = var.prod_iap_ssh_source_ranges
+      source_tags             = null
+      source_service_accounts = null
+      target_tags             = null
+      target_service_accounts = null
+      allow = [
+        {
+          protocol = "tcp"
+          ports    = ["22"]
+        }
+      ]
+      deny       = []
+      log_config = null
+    },
+    {
+      name                    = "prod-managenet-allow-icmp"
+      description             = "Allow ICMP ingress traffic to prod-managenet"
+      priority                = 1000
+      ranges                  = var.prod_icmp_source_ranges
+      source_tags             = null
+      source_service_accounts = null
+      target_tags             = null
+      target_service_accounts = null
+      allow = [
+        {
+          protocol = "icmp"
+          ports    = []
+        }
+      ]
+      deny       = []
+      log_config = null
+    },
+    {
+      name                    = "prod-managenet-allow-http-traffic"
+      description             = "Allow HTTP and HTTPS traffic to instances tagged http-server"
+      priority                = 1000
+      ranges                  = var.prod_http_source_ranges
+      source_tags             = null
+      source_service_accounts = null
+      target_tags             = var.prod_http_target_tags
+      target_service_accounts = null
+      allow = [
+        {
+          protocol = "tcp"
+          ports    = var.prod_http_ports
+        }
+      ]
+      deny       = []
+      log_config = null
+    }
+  ]
+}
