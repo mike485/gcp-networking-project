@@ -166,3 +166,20 @@ variable "prod_http_ports" {
   type        = list(string)
   default     = ["80", "443"]
 }
+variable "dev_vm_names" {
+  description = "List of test VM names to create in dev-managenet"
+  type        = list(string)
+  default     = ["dev-vm-1", "dev-vm-2"]
+}
+
+variable "dev_vm_machine_type" {
+  description = "Machine type for dev test VMs"
+  type        = string
+  default     = "e2-micro"
+}
+
+variable "dev_vm_zone" {
+  description = "Zone for dev test VMs"
+  type        = string
+  default     = "us-east1-b"
+}
