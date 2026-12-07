@@ -103,3 +103,16 @@ output "prod_firewall_rules" {
     }
   }
 }
+output "on_prem_firewall_rules" {
+  description = "Clean map of ingress/egress firewall rules created for on-prem-vpc"
+  value = {
+    for k, v in module.on_prem_firewall.firewall_rules_ingress_egress : k => {
+      name      = v.name
+      id        = v.id
+      network   = v.network
+      direction = v.direction
+      priority  = v.priority
+      self_link = v.self_link
+    }
+  }
+}

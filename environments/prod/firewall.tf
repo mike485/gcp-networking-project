@@ -128,3 +128,75 @@ module "prod_managenet_firewall" {
     }
   ]
 }
+module "on_prem_firewall" {
+  source = "git::https://github.com/terraform-google-modules/terraform-google-network.git//modules/firewall-rules"
+
+  project_id   = var.project_id
+  network_name = module.on_prem_vpc.network_name
+  depends_on   = [module.on_prem_vpc]
+
+  ingress_rules = [
+    {
+      name                    = "on-prem-allow-internal"
+      description             = "Allow internal traffic within simulated on-premise ranges"
+      priority                = 1000
+      ranges                  = var.on_prem_internal_source_ranges
+      source_tags             = null
+      source_service_accounts = null
+      target_tags             = null
+      target_service_accounts = null
+      allow = [
+        {
+          protocol = "tcp"
+          ports    = []
+        },
+        {
+          protocol = "udp"
+          ports    = []
+        },
+        {
+          protocol = "icmp"
+          ports    = []
+        }
+      ]
+      deny       = []
+      log_config = null
+    },
+    {
+      name                    = "on-prem-allow-iap-ssh"
+      description             = "Allow SSH from Google Cloud IAP"
+      priority                = 1000
+      ranges                  = var.on_prem_iap_ssh_source_ranges
+      source_tags             = null
+      source_service_accounts = null
+      target_tags             = null
+      target_service_accounts = null
+      allow = [
+        {
+          protocol = "tcp"
+          ports    = ["22"]
+        }
+      ]
+      deny       = []
+      log_config = null
+    },
+    {
+      name                    = "on-prem-allow-icmp"
+      description             = "Allow ICMP ingress traffic to on-prem-vpc"
+      priority                = 1000
+      ranges                  = var.on_prem_icmp_source_ranges
+      source_tags             = null
+      source_service_accounts = null
+      target_tags             = null
+      target_service_accounts = null
+      allow = [
+        {
+          protocol = "icmp"
+          ports    = []
+        }
+      ]
+      deny       = []
+      log_config = null
+    }
+  ]
+}

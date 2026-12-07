@@ -90,6 +90,24 @@ variable "on_prem_subnet_1_description" {
   type        = string
   default     = "Primary subnet for simulated on-premises network"
 }
+
+variable "on_prem_internal_source_ranges" {
+  description = "Source CIDR ranges allowed for internal tcp, udp, and icmp traffic on on-prem-vpc"
+  type        = list(string)
+  default     = ["192.168.0.0/16"]
+}
+
+variable "on_prem_iap_ssh_source_ranges" {
+  description = "Source CIDR ranges allowed to SSH into on-prem-vpc via IAP"
+  type        = list(string)
+  default     = ["35.235.240.0/20"]
+}
+
+variable "on_prem_icmp_source_ranges" {
+  description = "Source CIDR ranges allowed to send ICMP traffic to on-prem-vpc"
+  type        = list(string)
+  default     = ["0.0.0.0/0"]
+}
 variable "iap_ssh_source_ranges" {
   description = "Source CIDR ranges allowed to SSH via Identity-Aware Proxy"
   type        = list(string)
