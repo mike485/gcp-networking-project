@@ -24,6 +24,16 @@ output "dev_subnets_output" {
   }
 }
 
+output "dev_vm_internal_ips" {
+  description = "Map of dev VM names to their internal IPv4 addresses and zones"
+  value = {
+    for k, vm in google_compute_instance.dev_vms : k => {
+      zone        = vm.zone
+      internal_ip = vm.network_interface[0].network_ip
+    }
+  }
+}
+
 output "prod_vpc_name" {
   description = "Name of the production VPC network"
   value       = module.prod_managenet_vpc.network_name
