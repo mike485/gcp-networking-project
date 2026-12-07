@@ -12,10 +12,11 @@ This repository exists solely as a sandbox to test module inputs, outputs, varia
 gcp-networking-project/
 ├── environments/
 │   ├── prod/
-│   │   ├── backend.tf        #Remote state path/prefix
+│   │   ├── backend.tf        # Remote state path/prefix
 │   │   ├── providers.tf      # Required providers and google provider block
 │   │   ├── main.tf           # VPC and subnet configuration
-│   │   ├── firewall.tf       # Input variable declarations
+│   │   ├── firewall.tf       # Firewall configuration
+│   │   ├── compute.tf        # Compute configuration
 │   │   ├── variables.tf      # Firewall configuration
 │   │   ├── terraform.tfvars  # Specific values (CIDRs, names, region)
 │   │   └── outputs.tf        # Outputs
@@ -24,6 +25,7 @@ gcp-networking-project/
 │       ├── providers.tf
 │       ├── main.tf
 │       ├── firewall.tf
+│   │   ├── compute.tf 
 │       ├── variables.tf
 │       ├── terraform.tfvars
 │       └── outputs.tf
