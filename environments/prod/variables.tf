@@ -184,3 +184,13 @@ variable "prod_http_ports" {
   description = "TCP ports allowed for web traffic in prod-managenet"
   type        = list(string)
 }
+
+variable "dev_webserver2_name" {
+  description = "Name of the dev Apache web server instance in dev-managenet"
+  type        = string
+}
+
+variable "dev_webserver2_image" {
+  description = "Boot disk image for dev-webserver2"
+  type        = string
+}

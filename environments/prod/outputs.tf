@@ -64,6 +64,17 @@ output "dev_vms" {
     }
   }
 }
+output "dev_webserver2" {
+  description = "Details for dev-webserver2 in dev-managenet"
+  value = {
+    name         = google_compute_instance.dev_webserver2.name
+    zone         = google_compute_instance.dev_webserver2.zone
+    machine_type = google_compute_instance.dev_webserver2.machine_type
+    tags         = google_compute_instance.dev_webserver2.tags
+    internal_ip  = google_compute_instance.dev_webserver2.network_interface[0].network_ip
+    self_link    = google_compute_instance.dev_webserver2.self_link
+  }
+}
 
 #-------------------prod-managenet outputs-------------------
 
