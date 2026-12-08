@@ -59,7 +59,18 @@ output "prod_subnets_output" {
     }
   }
 }
-
+output "prod_vms" {
+  description = "Map of prod VM details including zone, internal IPv4 address, and self-link"
+  value = {
+    for k, vm in google_compute_instance.prod_vms : k => {
+      name         = vm.name
+      zone         = vm.zone
+      machine_type = vm.machine_type
+      internal_ip  = vm.network_interface[0].network_ip
+      self_link    = vm.self_link
+    }
+  }
+}
 
 output "on_prem_vpc_name" {
   description = "Name of the simulated on-premises VPC network"
@@ -123,6 +134,18 @@ output "on_prem_firewall_rules" {
       direction = v.direction
       priority  = v.priority
       self_link = v.self_link
+    }
+  }
+}
+output "dev_vms" {
+  description = "Map of dev VM details including zone, internal IPv4 address, and self-link"
+  value = {
+    for k, vm in google_compute_instance.dev_vms : k => {
+      name        = vm.name
+      zone        = vm.zone
+      machine_type = vm.machine_type
+      internal_ip = vm.network_interface[0].network_ip
+      self_link   = vm.self_link
     }
   }
 }

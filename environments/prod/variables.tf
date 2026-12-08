@@ -35,7 +35,7 @@ variable "dev_subnet_description" {
 variable "dev_vm_names" {
   description = "List of test VM names to create in dev-managenet"
   type        = list(string)
-  default     = ["dev-vm-1", "dev-vm-2"]
+  default     = ["dev-vm-1"]
 }
 
 variable "dev_vm_machine_type" {
@@ -79,6 +79,24 @@ variable "prod_subnet_description" {
   description = "Description of the production subnet"
   type        = string
   default     = "Primary subnet for prod-managenet in us-central1"
+}
+
+variable "prod_vm_names" {
+  description = "List of test VM names to create in prod-managenet"
+  type        = list(string)
+  default     = ["prod-vm-1"]
+}
+
+variable "prod_vm_machine_type" {
+  description = "Machine type for dev test VMs"
+  type        = string
+  default     = "e2-micro"
+}
+
+variable "prod_vm_zone" {
+  description = "Zone for dev test VMs"
+  type        = string
+  default     = "us-central1-a"
 }
 variable "on_prem_network_name" {
   description = "Name of the simulated on-premises VPC network"
