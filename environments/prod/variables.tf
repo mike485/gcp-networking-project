@@ -121,6 +121,21 @@ variable "on_prem_icmp_source_ranges" {
   description = "Source CIDR ranges allowed to send ICMP traffic to on-prem-vpc"
   type        = list(string)
 }
+variable "on_prem_vm_names" {
+  description = "List of test VM names to create in on-prem-vpc"
+  type        = list(string)
+}
+
+variable "on_prem_vm_machine_type" {
+  description = "Machine type for on-prem test VMs"
+  type        = string
+}
+
+variable "on_prem_vm_zone" {
+  description = "Zone for on-prem test VMs"
+  type        = string
+}
+
 variable "iap_ssh_source_ranges" {
   description = "Source CIDR ranges allowed to SSH via Identity-Aware Proxy"
   type        = list(string)

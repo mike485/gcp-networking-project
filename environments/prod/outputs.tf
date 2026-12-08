@@ -1,3 +1,6 @@
+
+#-------------------dev-managenet outputs-------------------
+
 output "dev_vpc_name" {
   description = "Name of the development VPC network"
   value       = module.dev_managenet_vpc.network_name
@@ -33,6 +36,36 @@ output "dev_vm_internal_ips" {
     }
   }
 }
+
+output "dev_firewall_rules" {
+  description = "Clean map of ingress/egress firewall rules created for dev-managenet"
+  value = {
+    for k, v in module.dev_managenet_firewall.firewall_rules_ingress_egress : k => {
+      name      = v.name
+      id        = v.id
+      network   = v.network
+      direction = v.direction
+      priority  = v.priority
+      self_link = v.self_link
+    }
+  }
+}
+
+
+output "dev_vms" {
+  description = "Map of dev VM details including zone, internal IPv4 address, and self-link"
+  value = {
+    for k, vm in google_compute_instance.dev_vms : k => {
+      name        = vm.name
+      zone        = vm.zone
+      machine_type = vm.machine_type
+      internal_ip = vm.network_interface[0].network_ip
+      self_link   = vm.self_link
+    }
+  }
+}
+
+#-------------------prod-managenet outputs-------------------
 
 output "prod_vpc_name" {
   description = "Name of the production VPC network"
@@ -72,6 +105,24 @@ output "prod_vms" {
   }
 }
 
+output "prod_firewall_rules" {
+  description = "Clean map of ingress/egress firewall rules created for prod-managenet"
+  value = {
+    for k, v in module.prod_managenet_firewall.firewall_rules_ingress_egress : k => {
+      name      = v.name
+      id        = v.id
+      network   = v.network
+      direction = v.direction
+      priority  = v.priority
+      self_link = v.self_link
+    }
+  }
+}
+
+
+#-------------------on-prem-vpc outputs-------------------
+
+
 output "on_prem_vpc_name" {
   description = "Name of the simulated on-premises VPC network"
   value       = module.on_prem_vpc.network_name
@@ -97,30 +148,16 @@ output "on_prem_subnets_output" {
     }
   }
 }
-output "dev_firewall_rules" {
-  description = "Clean map of ingress/egress firewall rules created for dev-managenet"
-  value = {
-    for k, v in module.dev_managenet_firewall.firewall_rules_ingress_egress : k => {
-      name      = v.name
-      id        = v.id
-      network   = v.network
-      direction = v.direction
-      priority  = v.priority
-      self_link = v.self_link
-    }
-  }
-}
 
-output "prod_firewall_rules" {
-  description = "Clean map of ingress/egress firewall rules created for prod-managenet"
+output "on_prem_vms" {
+  description = "Map of on-prem VM details including zone, internal IPv4 address, and self-link"
   value = {
-    for k, v in module.prod_managenet_firewall.firewall_rules_ingress_egress : k => {
-      name      = v.name
-      id        = v.id
-      network   = v.network
-      direction = v.direction
-      priority  = v.priority
-      self_link = v.self_link
+    for k, vm in google_compute_instance.on_prem_vms : k => {
+      name         = vm.name
+      zone         = vm.zone
+      machine_type = vm.machine_type
+      internal_ip  = vm.network_interface[0].network_ip
+      self_link    = vm.self_link
     }
   }
 }
@@ -134,18 +171,6 @@ output "on_prem_firewall_rules" {
       direction = v.direction
       priority  = v.priority
       self_link = v.self_link
-    }
-  }
-}
-output "dev_vms" {
-  description = "Map of dev VM details including zone, internal IPv4 address, and self-link"
-  value = {
-    for k, vm in google_compute_instance.dev_vms : k => {
-      name        = vm.name
-      zone        = vm.zone
-      machine_type = vm.machine_type
-      internal_ip = vm.network_interface[0].network_ip
-      self_link   = vm.self_link
     }
   }
 }
