@@ -194,3 +194,17 @@ variable "dev_webserver2_image" {
   description = "Boot disk image for dev-webserver2"
   type        = string
 }
+variable "enable_dev_nat" {
+  description = "Enable or disable Cloud Router and Cloud NAT for dev-managenet"
+  type        = bool
+}
+
+variable "dev_nat_router_name" {
+  description = "Name of the Cloud Router created with Cloud NAT in dev-managenet"
+  type        = string
+}
+
+variable "dev_nat_name" {
+  description = "Name of the Cloud NAT gateway in dev-managenet"
+  type        = string
+}

@@ -87,3 +87,20 @@ module "on_prem_subnets" {
     }
   ]
 }
+module "dev_cloud_nat" {
+  count   = var.enable_dev_nat ? 1 : 0
+  source  = "terraform-google-modules/cloud-nat/google"
+  version = "~> 7.0"
+
+  project_id = var.project_id
+  region     = var.dev_region
+  network    = module.dev_managenet_vpc.network_name
+
+  create_router = true
+  router        = var.dev_nat_router_name
+  name          = var.dev_nat_name
+
+  source_subnetwork_ip_ranges_to_nat = "ALL_SUBNETWORKS_ALL_IP_RANGES"
+
+  depends_on = [module.dev_managenet_subnets]
+}
