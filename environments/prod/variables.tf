@@ -190,6 +190,16 @@ variable "dev_webserver2_name" {
   type        = string
 }
 
+variable "dev_webserver2_machine_type" {
+  description = "Machine type for dev-webserver2"
+  type        = string
+}
+
+variable "dev_webserver2_zone" {
+  description = "Compute zone for dev-webserver2"
+  type        = string
+}
+
 variable "dev_webserver2_image" {
   description = "Boot disk image for dev-webserver2"
   type        = string
@@ -206,5 +216,39 @@ variable "dev_nat_router_name" {
 
 variable "dev_nat_name" {
   description = "Name of the Cloud NAT gateway in dev-managenet"
+  type        = string
+}
+variable "enable_prod_nat" {
+  description = "Enable or disable Cloud Router and Cloud NAT for prod-managenet"
+  type        = bool
+}
+
+variable "prod_nat_router_name" {
+  description = "Name of the Cloud Router created with Cloud NAT in prod-managenet"
+  type        = string
+}
+
+variable "prod_nat_name" {
+  description = "Name of the Cloud NAT gateway in prod-managenet"
+  type        = string
+}
+
+variable "prod_webserver_3_name" {
+  description = "Name of the production Apache web server instance in prod-managenet"
+  type        = string
+}
+
+variable "prod_webserver_3_machine_type" {
+  description = "Machine type for prod-webserver-3"
+  type        = string
+}
+
+variable "prod_webserver_3_zone" {
+  description = "Compute zone for prod-webserver-3"
+  type        = string
+}
+
+variable "prod_webserver_3_image" {
+  description = "Boot disk image for prod-webserver-3"
   type        = string
 }

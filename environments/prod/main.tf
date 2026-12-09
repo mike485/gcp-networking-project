@@ -104,3 +104,20 @@ module "dev_cloud_nat" {
 
   depends_on = [module.dev_managenet_subnets]
 }
+module "prod_cloud_nat" {
+  count   = var.enable_prod_nat ? 1 : 0
+  source  = "terraform-google-modules/cloud-nat/google"
+  version = "~> 7.0"
+
+  project_id = var.project_id
+  region     = var.prod_region
+  network    = module.prod_managenet_vpc.network_name
+
+  create_router = true
+  router        = var.prod_nat_router_name
+  name          = var.prod_nat_name
+
+  source_subnetwork_ip_ranges_to_nat = "ALL_SUBNETWORKS_ALL_IP_RANGES"
+
+  depends_on = [module.prod_managenet_subnets]
+}

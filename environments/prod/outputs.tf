@@ -129,6 +129,17 @@ output "prod_firewall_rules" {
     }
   }
 }
+output "prod_webserver_3" {
+  description = "Details for prod-webserver-3 in prod-managenet"
+  value = {
+    name         = google_compute_instance.prod_webserver_3.name
+    zone         = google_compute_instance.prod_webserver_3.zone
+    machine_type = google_compute_instance.prod_webserver_3.machine_type
+    tags         = google_compute_instance.prod_webserver_3.tags
+    internal_ip  = google_compute_instance.prod_webserver_3.network_interface[0].network_ip
+    self_link    = google_compute_instance.prod_webserver_3.self_link
+  }
+}
 
 
 #-------------------on-prem-vpc outputs-------------------
@@ -183,5 +194,38 @@ output "on_prem_firewall_rules" {
       priority  = v.priority
       self_link = v.self_link
     }
+  }
+}
+output "dev_cloud_nat" {
+  description = "Cloud Router and Cloud NAT details for dev-managenet (null when enable_dev_nat is false)"
+  value = length(module.dev_cloud_nat) > 0 ? {
+    enabled     = true
+    region      = var.dev_region
+    router_name = var.dev_nat_router_name
+    nat_name    = var.dev_nat_name
+    module_out  = module.dev_cloud_nat[0]
+  } : {
+    enabled     = false
+    region      = var.dev_region
+    router_name = null
+    nat_name    = null
+    module_out  = null
+  }
+}
+
+output "prod_cloud_nat" {
+  description = "Cloud Router and Cloud NAT details for prod-managenet (null when enable_prod_nat is false)"
+  value = length(module.prod_cloud_nat) > 0 ? {
+    enabled     = true
+    region      = var.prod_region
+    router_name = var.prod_nat_router_name
+    nat_name    = var.prod_nat_name
+    module_out  = module.prod_cloud_nat[0]
+  } : {
+    enabled     = false
+    region      = var.prod_region
+    router_name = null
+    nat_name    = null
+    module_out  = null
   }
 }
