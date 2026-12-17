@@ -229,3 +229,21 @@ output "prod_cloud_nat" {
     module_out  = null
   }
 }
+
+#-------------------VPC Peering Prod to DEV -------------------
+
+output "dev_prod_peering" {
+  description = "Bidirectional VPC peering details between dev-managenet and prod-managenet (null when enable_vpc_peering is false)"
+  value = length(module.dev_prod_peering) > 0 ? {
+    enabled              = true
+    prefix               = var.vpc_peering_prefix
+    local_network_peering = module.dev_prod_peering[0].local_network_peering
+    peer_network_peering  = module.dev_prod_peering[0].peer_network_peering
+  } : {
+    enabled              = false
+    prefix               = var.vpc_peering_prefix
+    local_network_peering = null
+    peer_network_peering  = null
+  }
+}
+

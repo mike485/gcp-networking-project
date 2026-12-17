@@ -121,3 +121,17 @@ module "prod_cloud_nat" {
 
   depends_on = [module.prod_managenet_subnets]
 }
+module "dev_prod_peering" {
+  count   = var.enable_vpc_peering ? 1 : 0
+  source  = "terraform-google-modules/network/google//modules/network-peering"
+  version = "~> 18.0"
+
+  prefix       = var.vpc_peering_prefix
+  local_network = module.dev_managenet_vpc.network_self_link
+  peer_network  = module.prod_managenet_vpc.network_self_link
+
+  depends_on = [
+    module.dev_managenet_subnets,
+    module.prod_managenet_subnets,
+  ]
+}

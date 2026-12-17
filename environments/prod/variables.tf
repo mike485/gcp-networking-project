@@ -252,3 +252,13 @@ variable "prod_webserver_3_image" {
   description = "Boot disk image for prod-webserver-3"
   type        = string
 }
+
+variable "enable_vpc_peering" {
+  description = "Enable or disable VPC peering between dev-managenet and prod-managenet"
+  type        = bool
+}
+
+variable "vpc_peering_prefix" {
+  description = "Prefix used for the bidirectional VPC peering names"
+  type        = string
+}
