@@ -25,7 +25,7 @@ gcp-networking-project/
 │       ├── providers.tf
 │       ├── main.tf
 │       ├── firewall.tf
-│   │   ├── compute.tf 
+│       ├── compute.tf 
 │       ├── variables.tf
 │       ├── terraform.tfvars
 │       └── outputs.tf
