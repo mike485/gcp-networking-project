@@ -126,7 +126,7 @@ module "dev_prod_peering" {
   source  = "terraform-google-modules/network/google//modules/network-peering"
   version = "~> 18.0"
 
-  prefix       = var.vpc_peering_prefix
+  prefix        = var.vpc_peering_prefix
   local_network = module.dev_managenet_vpc.network_self_link
   peer_network  = module.prod_managenet_vpc.network_self_link
 

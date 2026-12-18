@@ -56,11 +56,11 @@ output "dev_vms" {
   description = "Map of dev VM details including zone, internal IPv4 address, and self-link"
   value = {
     for k, vm in google_compute_instance.dev_vms : k => {
-      name        = vm.name
-      zone        = vm.zone
+      name         = vm.name
+      zone         = vm.zone
       machine_type = vm.machine_type
-      internal_ip = vm.network_interface[0].network_ip
-      self_link   = vm.self_link
+      internal_ip  = vm.network_interface[0].network_ip
+      self_link    = vm.self_link
     }
   }
 }
@@ -204,7 +204,7 @@ output "dev_cloud_nat" {
     router_name = var.dev_nat_router_name
     nat_name    = var.dev_nat_name
     module_out  = module.dev_cloud_nat[0]
-  } : {
+    } : {
     enabled     = false
     region      = var.dev_region
     router_name = null
@@ -221,7 +221,7 @@ output "prod_cloud_nat" {
     router_name = var.prod_nat_router_name
     nat_name    = var.prod_nat_name
     module_out  = module.prod_cloud_nat[0]
-  } : {
+    } : {
     enabled     = false
     region      = var.prod_region
     router_name = null
@@ -235,13 +235,13 @@ output "prod_cloud_nat" {
 output "dev_prod_peering" {
   description = "Bidirectional VPC peering details between dev-managenet and prod-managenet (null when enable_vpc_peering is false)"
   value = length(module.dev_prod_peering) > 0 ? {
-    enabled              = true
-    prefix               = var.vpc_peering_prefix
+    enabled               = true
+    prefix                = var.vpc_peering_prefix
     local_network_peering = module.dev_prod_peering[0].local_network_peering
     peer_network_peering  = module.dev_prod_peering[0].peer_network_peering
-  } : {
-    enabled              = false
-    prefix               = var.vpc_peering_prefix
+    } : {
+    enabled               = false
+    prefix                = var.vpc_peering_prefix
     local_network_peering = null
     peer_network_peering  = null
   }
