@@ -40,7 +40,7 @@ prod_http_target_tags      = ["http-server"]
 prod_http_ports            = ["80", "443"]
 
 # Development Multiple VMs sharing the same settings
-dev_vm_names        = ["dev-vm-1"]
+dev_vm_names        = ["dev-vm-1", "dev-vm-2"]
 dev_vm_machine_type = "e2-micro"
 dev_vm_zone         = "us-east1-b"
 
