@@ -21,7 +21,6 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: environments/prod
 
     steps:
       - name: Checkout
@@ -51,17 +50,10 @@ jobs:
         run: terraform validate
 
       - name: Terraform Plan
-        run: |
-          if [ -f terraform.tfvars ]; then
-            terraform plan -input=false -var-file=terraform.tfvars
-          else
-            terraform plan -input=false
-          fi
-
+        run: terraform plan -input=false -var-file=terraform.tfvars
 
 #      - name: Terraform Apply
 #        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
 #        run: terraform apply -auto-approve -input=false -var-file=terraform.tfvars
-#test1
 
 
