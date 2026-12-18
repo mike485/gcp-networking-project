@@ -50,7 +50,13 @@ jobs:
         run: terraform validate
 
       - name: Terraform Plan
-        run: terraform plan -input=false -var-file=terraform.tfvars
+        run: |
+          if [ -f terraform.tfvars ]; then
+            terraform plan -input=false -var-file=terraform.tfvars
+          else
+            terraform plan -input=false
+          fi
+
 
 #      - name: Terraform Apply
 #        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
